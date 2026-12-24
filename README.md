@@ -6,6 +6,10 @@
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Fix overlapping header labels in gallery-ui.png [`d7bd286`](https://github.com/Charlemagne44/quest_cam/commit/d7bd2862e8c45e77e52ada9ab370809a85550dcf)
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Initial public release of Quest Camera [`ba815ff`](https://github.com/Charlemagne44/quest_cam/commit/ba815ff2f70fe3a2c1a42d1af7c4b05c05754ea0)
 
+## 2026-12-17
+
+- [elie222/rakazo](https://github.com/elie222/rakazo) Scroll the bot sidebar when dragging near its edge [#9047](https://github.com/elie222/rakazo/pull/9047)
+
 ## 2026-10-05
 
 - [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool) Rebuild the UI when Start.command detects a stale frontend dist. [`a03629e`](https://github.com/Charlemagne44/fantasy_tool/commit/a03629ea3724ad12d40147f14438e9aa061be682)
@@ -62,3 +66,18 @@
 - [McManager](https://github.com/Charlemagne44/McManager) load in config file [`7b1d270`](https://github.com/Charlemagne44/McManager/commit/7b1d2700cd116c1e02a60a2b1984d3b1868fbafc)
 - [McManager](https://github.com/Charlemagne44/McManager) empty config [`67cf58c`](https://github.com/Charlemagne44/McManager/commit/67cf58cff71236cb05df3543abd266539b75beb3)
 - [McManager](https://github.com/Charlemagne44/McManager) updated gitignore [`00d57a0`](https://github.com/Charlemagne44/McManager/commit/00d57a0ae690088196635ae3b0bd12b53c6409f6)
+- [McManager](https://github.com/Charlemagne44/McManager) Initial commit [`02fafe0`](https://github.com/Charlemagne44/McManager/commit/02fafe0d4efd55656d77d2752c4aa28ed3d2e996)
+- [McManager](https://github.com/Charlemagne44/McManager) first commit [`f40b38a`](https://github.com/Charlemagne44/McManager/commit/f40b38a4b39b69bd1218d7ef0cbfdc29350c675b)
+
+## 2024-01-26
+
+- [jWeather](https://github.com/Charlemagne44/jWeather) Merge pull request #8 from Charlemagne44/backend [`ccb7e15`](https://github.com/Charlemagne44/jWeather/commit/ccb7e154bd6ae5ba7d9c68d362fd43022be84d03)
+
+## 2024-01-25
+
+- [jWeather](https://github.com/Charlemagne44/jWeather) removed unused dependency [`a96a8af`](https://github.com/Charlemagne44/jWeather/commit/a96a8af1d8613bde7642edbc71b1138901cd20a9)
+- [jWeather](https://github.com/Charlemagne44/jWeather) getters for units [`d47c2aa`](https://github.com/Charlemagne44/jWeather/commit/d47c2aa257151f2a396cbf63239d81d0f1599759)
+- [jWeather](https://github.com/Charlemagne44/jWeather) main file cleanup [`9850edd`](https://github.com/Charlemagne44/jWeather/commit/9850eddfe0d82130f1421c24ab6d6655751e09fa)
+- [jWeather](https://github.com/Charlemagne44/jWeather) missed ignore [`f67971f`](https://github.com/Charlemagne44/jWeather/commit/f67971fe68c2eaff6507deef50ad341d58347a1c)
+- [jWeather](https://github.com/Charlemagne44/jWeather) Deserialization [`c654022`](https://github.com/Charlemagne44/jWeather/commit/c6540224302813b57c6c4616fb3dca775096c5d0)
+- [jWeather](https://github.com/Charlemagne44/jWeather) cleanup [`4304ce0`](https://github.com/Charlemagne44/jWeather/commit/4304ce0bcfcfc07810a7762bdcbcead855c7ba1b)

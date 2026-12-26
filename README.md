@@ -1,14 +1,24 @@
-# Recent Commits
+# Recent Activity
+
+## 2026-12-26
+
+- [elie222/rakazo](https://github.com/elie222/rakazo) Opened Keep Call ended on screen and play a soft sound when a voice call ends [#10931](https://github.com/elie222/rakazo/pull/10931)
+- [elie222/rakazo](https://github.com/elie222/rakazo) Merged Add Gemini 4 Live and Gemini 3.8 Live to Google call models [#10926](https://github.com/elie222/rakazo/pull/10926)
+- [elie222/rakazo](https://github.com/elie222/rakazo) Opened Add a Talk to Bot control for the Apple Watch Ultra Action Button [#10927](https://github.com/elie222/rakazo/pull/10927)
+- [elie222/rakazo](https://github.com/elie222/rakazo) Opened Add optional vertical labels to the app rail [#10923](https://github.com/elie222/rakazo/pull/10923)
+- [elie222/rakazo](https://github.com/elie222/rakazo) Opened Widen desktop chat and stop at a readable maximum [#10922](https://github.com/elie222/rakazo/pull/10922)
 
 ## 2026-12-24
 
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Add real-world assembled camera photos to the README hero. [`9533d2b`](https://github.com/Charlemagne44/quest_cam/commit/9533d2b18f1dc9b0b2b40dd2d287182b4ea5bc43)
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Released Quest Camera 1.3 [`v1.3`](https://github.com/Charlemagne44/quest_cam/releases/tag/v1.3)
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Fix overlapping header labels in gallery-ui.png [`d7bd286`](https://github.com/Charlemagne44/quest_cam/commit/d7bd2862e8c45e77e52ada9ab370809a85550dcf)
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Initial public release of Quest Camera [`ba815ff`](https://github.com/Charlemagne44/quest_cam/commit/ba815ff2f70fe3a2c1a42d1af7c4b05c05754ea0)
+- Created [quest_cam](https://github.com/Charlemagne44/quest_cam)
 
 ## 2026-12-17
 
-- [elie222/rakazo](https://github.com/elie222/rakazo) Scroll the bot sidebar when dragging near its edge [#9047](https://github.com/elie222/rakazo/pull/9047)
+- [elie222/rakazo](https://github.com/elie222/rakazo) Merged Scroll the bot sidebar when dragging near its edge [#9047](https://github.com/elie222/rakazo/pull/9047)
 
 ## 2026-10-05
 
@@ -16,6 +26,7 @@
 - [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool) Fix launcher scripts so macOS can execute them. [`4f3464e`](https://github.com/Charlemagne44/fantasy_tool/commit/4f3464e80594367855adfc955fd94b6f2dc52b9a)
 - [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool) Restyle the frontend with a soft Apple-adjacent aesthetic. [`1bb4cd4`](https://github.com/Charlemagne44/fantasy_tool/commit/1bb4cd4e7e58e7f6d26ad69e85dbde93f35864e0)
 - [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool) Add one-click launchers that start the app in the browser. [`9e413ea`](https://github.com/Charlemagne44/fantasy_tool/commit/9e413ea837095df4a194da4fccd093711f03c609)
+- Created [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool)
 - [fantasy_tool](https://github.com/Charlemagne44/fantasy_tool) Initial commit: fantasy DFS optimizer tool. [`a04dccb`](https://github.com/Charlemagne44/fantasy_tool/commit/a04dccb08a5fe7548df2e253cb3455636d1ab62b)
 
 ## 2025-08-06
@@ -36,6 +47,7 @@
 
 - [neovim_config](https://github.com/Charlemagne44/neovim_config) gofmt calls on save [`2f26197`](https://github.com/Charlemagne44/neovim_config/commit/2f2619775d40c9ed5eb94fb1d6865f23290ad2f5)
 - [neovim_config](https://github.com/Charlemagne44/neovim_config) first push of personal nvim config [`5f14e7a`](https://github.com/Charlemagne44/neovim_config/commit/5f14e7a360c2d36beff5378aaa43cc414aee9d1e)
+- Created [neovim_config](https://github.com/Charlemagne44/neovim_config)
 
 ## 2024-08-08
 
@@ -68,10 +80,11 @@
 - [McManager](https://github.com/Charlemagne44/McManager) updated gitignore [`00d57a0`](https://github.com/Charlemagne44/McManager/commit/00d57a0ae690088196635ae3b0bd12b53c6409f6)
 - [McManager](https://github.com/Charlemagne44/McManager) Initial commit [`02fafe0`](https://github.com/Charlemagne44/McManager/commit/02fafe0d4efd55656d77d2752c4aa28ed3d2e996)
 - [McManager](https://github.com/Charlemagne44/McManager) first commit [`f40b38a`](https://github.com/Charlemagne44/McManager/commit/f40b38a4b39b69bd1218d7ef0cbfdc29350c675b)
+- Created [McManager](https://github.com/Charlemagne44/McManager)
 
 ## 2024-01-26
 
-- [jWeather](https://github.com/Charlemagne44/jWeather) Merge pull request #8 from Charlemagne44/backend [`ccb7e15`](https://github.com/Charlemagne44/jWeather/commit/ccb7e154bd6ae5ba7d9c68d362fd43022be84d03)
+- [jWeather](https://github.com/Charlemagne44/jWeather) Merged Serialized backend [#8](https://github.com/Charlemagne44/jWeather/pull/8)
 
 ## 2024-01-25
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the profile README as a changelog of recent public commits."""
+"""Regenerate the profile README as a changelog of recent public activity."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ PROFILE_FULL_NAME = f"{USERNAME}/{PROFILE_REPO}"
 API_ROOT = "https://api.github.com"
 USER_AGENT = "Charlemagne44-changelog-updater"
 REPO_LIMIT = 15
-CHANGELOG_LIMIT = 40
+CHANGELOG_LIMIT = 50
 COMMITS_PER_REPO = CHANGELOG_LIMIT
 SEARCH_PAGE_LIMIT = 3
 REQUEST_TIMEOUT = 30
@@ -135,13 +135,12 @@ def is_public_owned_repo(repo: dict) -> bool:
     return owner == USERNAME
 
 
-def list_recent_public_repos() -> list[dict]:
+def list_owned_public_repos(*, sort: str = "pushed") -> list[dict]:
     query = urllib.parse.urlencode(
-        {"type": "owner", "sort": "pushed", "direction": "desc", "per_page": 100}
+        {"type": "owner", "sort": sort, "direction": "desc", "per_page": 100}
     )
     repos = github_get_paginated(f"{API_ROOT}/users/{USERNAME}/repos?{query}")
-    public_repos = [repo for repo in repos if isinstance(repo, dict) and is_public_owned_repo(repo)]
-    return public_repos[:REPO_LIMIT]
+    return [repo for repo in repos if isinstance(repo, dict) and is_public_owned_repo(repo)]
 
 
 def first_line(message: str) -> str:
@@ -182,6 +181,10 @@ def owned_repo_label(full_name: str) -> str:
     return full_name
 
 
+def repo_html_url(repo: dict, full_name: str) -> str:
+    return repo.get("html_url") or f"https://github.com/{full_name}"
+
+
 def make_commit_entry(
     *,
     full_name: str,
@@ -201,6 +204,7 @@ def make_commit_entry(
         "commit_url": commit_url,
         "message": message,
         "timestamp": timestamp,
+        "sort_key": sha,
     }
 
 
@@ -238,7 +242,7 @@ def fetch_repo_commits(repo: dict) -> list[dict]:
         commits.append(
             make_commit_entry(
                 full_name=full_name,
-                repo_url=repo.get("html_url") or f"https://github.com/{full_name}",
+                repo_url=repo_html_url(repo, full_name),
                 sha=sha,
                 commit_url=html_url,
                 message=message,
@@ -249,7 +253,7 @@ def fetch_repo_commits(repo: dict) -> list[dict]:
 
 
 def fetch_owned_commits() -> list[dict]:
-    repos = list_recent_public_repos()
+    repos = list_owned_public_repos(sort="pushed")[:REPO_LIMIT]
     if not repos:
         raise GitHubAPIError(f"No public non-fork repositories found for {USERNAME}")
 
@@ -274,30 +278,108 @@ def fetch_public_repo(full_name: str) -> dict | None:
     return payload
 
 
-def fetch_external_merged_prs() -> tuple[list[dict], set[str], set[str]]:
-    query = f"type:pr author:{USERNAME} is:merged is:public -user:{USERNAME}"
+def fetch_new_repos() -> list[dict]:
+    entries: list[dict] = []
+    for repo in list_owned_public_repos(sort="created"):
+        created_at = repo.get("created_at")
+        full_name = repo.get("full_name") or f"{USERNAME}/{repo['name']}"
+        if not created_at:
+            continue
+        entries.append(
+            {
+                "kind": "repo",
+                "full_name": full_name,
+                "repo_label": owned_repo_label(full_name),
+                "repo_url": repo_html_url(repo, full_name),
+                "message": "Created repository",
+                "timestamp": parse_github_datetime(created_at),
+                "sort_key": f"repo-{full_name}",
+            }
+        )
+    return entries
+
+
+def fetch_releases() -> list[dict]:
+    entries: list[dict] = []
+    for repo in list_owned_public_repos(sort="pushed"):
+        name = repo["name"]
+        full_name = repo.get("full_name") or f"{USERNAME}/{name}"
+        url = f"{API_ROOT}/repos/{USERNAME}/{urllib.parse.quote(name)}/releases?per_page=100"
+        try:
+            payload = github_get_paginated(url)
+        except GitHubAPIError as exc:
+            if "HTTP 404" in str(exc):
+                print(f"Skipping releases for {name}: {exc}", file=sys.stderr)
+                continue
+            raise
+        for item in payload:
+            if not isinstance(item, dict) or item.get("draft"):
+                continue
+            published_at = item.get("published_at") or item.get("created_at")
+            html_url = item.get("html_url")
+            tag_name = item.get("tag_name") or ""
+            title = first_line(item.get("name") or "") or tag_name
+            if not published_at or not html_url or not title:
+                continue
+            entries.append(
+                {
+                    "kind": "release",
+                    "full_name": full_name,
+                    "repo_label": owned_repo_label(full_name),
+                    "repo_url": repo_html_url(repo, full_name),
+                    "message": title,
+                    "tag_name": tag_name,
+                    "release_url": html_url,
+                    "timestamp": parse_github_datetime(published_at),
+                    "sort_key": f"release-{full_name}-{tag_name}",
+                }
+            )
+    return entries
+
+
+def fetch_public_prs() -> tuple[list[dict], set[str], set[str]]:
+    query = f"type:pr author:{USERNAME} is:public"
     items = github_search(query, "issues", sort="updated")
     entries: list[dict] = []
     covered_shas: set[str] = set()
     covered_repos: set[str] = set()
+    seen: set[tuple[str, int]] = set()
 
     for item in items:
         full_name = repo_full_name_from_url(item.get("repository_url") or "")
         number = item.get("number")
         title = first_line(item.get("title") or "")
         pr_url = item.get("html_url")
-        merged_at = ((item.get("pull_request") or {}).get("merged_at")) or item.get("closed_at")
-        if not full_name or not number or not title or not pr_url or not merged_at:
+        pull_meta = item.get("pull_request") or {}
+        merged_at = pull_meta.get("merged_at")
+        created_at = item.get("created_at")
+        state = item.get("state")
+        if not full_name or not number or not title or not pr_url:
             continue
-        owner, _, repo_name = full_name.partition("/")
-        if owner == USERNAME or full_name == PROFILE_FULL_NAME or not repo_name:
+        if full_name == PROFILE_FULL_NAME:
+            continue
+
+        key = (full_name, int(number))
+        if key in seen:
             continue
 
         repo = fetch_public_repo(full_name)
-        if repo is None or repo.get("fork"):
+        if repo is None:
             continue
 
-        pull_api_url = (item.get("pull_request") or {}).get("url")
+        if merged_at:
+            status = "merged"
+            timestamp = merged_at
+        elif state == "open":
+            status = "open"
+            timestamp = created_at
+        else:
+            # Closed without merging is neither an open nor a merged PR.
+            continue
+        if not timestamp:
+            continue
+
+        pull_api_url = pull_meta.get("url")
         if pull_api_url:
             pull = github_get_optional(pull_api_url)
             if isinstance(pull, dict):
@@ -313,17 +395,20 @@ def fetch_external_merged_prs() -> tuple[list[dict], set[str], set[str]]:
                             if sha:
                                 covered_shas.add(sha)
 
+        seen.add(key)
         covered_repos.add(full_name)
         entries.append(
             {
                 "kind": "pr",
+                "status": status,
                 "full_name": full_name,
-                "repo_label": full_name,
-                "repo_url": repo.get("html_url") or f"https://github.com/{full_name}",
+                "repo_label": owned_repo_label(full_name),
+                "repo_url": repo_html_url(repo, full_name),
                 "message": title,
-                "pr_number": number,
+                "pr_number": int(number),
                 "pr_url": pr_url,
-                "timestamp": parse_github_datetime(merged_at),
+                "timestamp": parse_github_datetime(timestamp),
+                "sort_key": f"pr-{full_name}-{number}",
             }
         )
     return entries, covered_shas, covered_repos
@@ -360,14 +445,15 @@ def fetch_external_commits(covered_shas: set[str], covered_pr_repos: set[str]) -
             continue
         if sha in covered_shas:
             continue
-        # A merged PR already represents this contribution more cleanly.
-        if full_name in covered_pr_repos and message.endswith(f"(#{_pr_number_from_message(message)})"):
+        if full_name in covered_pr_repos and message.endswith(
+            f"(#{_pr_number_from_message(message)})"
+        ):
             continue
 
         candidates.append(
             make_commit_entry(
                 full_name=full_name,
-                repo_url=repo.get("html_url") or f"https://github.com/{full_name}",
+                repo_url=repo_html_url(repo, full_name),
                 sha=sha,
                 commit_url=html_url,
                 message=message,
@@ -376,7 +462,7 @@ def fetch_external_commits(covered_shas: set[str], covered_pr_repos: set[str]) -
         )
 
     # The same commit SHA can appear in copied public repositories. Keep one
-    # canonical entry, preferring a repo that already has a merged PR from us.
+    # canonical entry, preferring a repo that already has a PR from us.
     by_sha: dict[str, dict] = {}
     for entry in candidates:
         existing = by_sha.get(entry["sha"])
@@ -397,34 +483,80 @@ def _pr_number_from_message(message: str) -> str:
     return ""
 
 
+def merge_pr_number(message: str) -> int | None:
+    lowered = message.lower()
+    if lowered.startswith("merge pull request #"):
+        digits = []
+        for char in message.split("#", 1)[1]:
+            if char.isdigit():
+                digits.append(char)
+            else:
+                break
+        if digits:
+            return int("".join(digits))
+    number = _pr_number_from_message(message)
+    if number.isdigit():
+        return int(number)
+    return None
+
+
+def is_merge_commit_for_known_pr(entry: dict, pr_keys: set[tuple[str, int]]) -> bool:
+    if entry.get("kind") != "commit":
+        return False
+    number = merge_pr_number(entry.get("message") or "")
+    if number is None:
+        return False
+    message = (entry.get("message") or "").lower()
+    if not (message.startswith("merge pull request") or message.endswith(f"(#{number})")):
+        return False
+    return (entry["full_name"], number) in pr_keys
+
+
 def collect_recent_entries() -> list[dict]:
     owned_commits = fetch_owned_commits()
-    external_prs, covered_shas, covered_pr_repos = fetch_external_merged_prs()
+    public_prs, covered_shas, covered_pr_repos = fetch_public_prs()
     external_commits = fetch_external_commits(covered_shas, covered_pr_repos)
+    releases = fetch_releases()
+    new_repos = fetch_new_repos()
+    pr_keys = {(entry["full_name"], int(entry["pr_number"])) for entry in public_prs}
 
     entries: list[dict] = []
     seen_commits: set[tuple[str, str]] = set()
     seen_prs: set[tuple[str, int]] = set()
+    seen_releases: set[tuple[str, str]] = set()
+    seen_repos: set[str] = set()
 
     for entry in owned_commits + external_commits:
+        if is_merge_commit_for_known_pr(entry, pr_keys):
+            continue
         key = (entry["full_name"], entry["sha"])
         if key in seen_commits:
             continue
         seen_commits.add(key)
         entries.append(entry)
 
-    for entry in external_prs:
+    for entry in public_prs:
         key = (entry["full_name"], int(entry["pr_number"]))
         if key in seen_prs:
             continue
         seen_prs.add(key)
         entries.append(entry)
 
+    for entry in releases:
+        key = (entry["full_name"], entry.get("tag_name") or entry["release_url"])
+        if key in seen_releases:
+            continue
+        seen_releases.add(key)
+        entries.append(entry)
+
+    for entry in new_repos:
+        if entry["full_name"] in seen_repos:
+            continue
+        seen_repos.add(entry["full_name"])
+        entries.append(entry)
+
     entries.sort(
-        key=lambda item: (
-            item["timestamp"],
-            item.get("sha") or f"pr-{item.get('pr_number')}",
-        ),
+        key=lambda item: (item["timestamp"], item.get("sort_key") or ""),
         reverse=True,
     )
     return entries[:CHANGELOG_LIMIT]
@@ -433,17 +565,25 @@ def collect_recent_entries() -> list[dict]:
 def render_entry(entry: dict) -> str:
     repo_link = f"[{entry['repo_label']}]({entry['repo_url']})"
     message = escape_markdown(entry["message"])
-    if entry["kind"] == "pr":
+    kind = entry["kind"]
+    if kind == "pr":
+        verb = "Merged" if entry.get("status") == "merged" else "Opened"
         pr_link = f"[#{entry['pr_number']}]({entry['pr_url']})"
-        return f"- {repo_link} {message} {pr_link}"
+        return f"- {repo_link} {verb} {message} {pr_link}"
+    if kind == "release":
+        tag = entry.get("tag_name") or "release"
+        tag_link = f"[`{escape_markdown(tag)}`]({entry['release_url']})"
+        return f"- {repo_link} Released {message} {tag_link}"
+    if kind == "repo":
+        return f"- Created {repo_link}"
     sha_link = f"[`{entry['short_sha']}`]({entry['commit_url']})"
     return f"- {repo_link} {message} {sha_link}"
 
 
 def render_readme(entries: list[dict]) -> str:
-    lines = ["# Recent Commits", ""]
+    lines = ["# Recent Activity", ""]
     if not entries:
-        lines.append("No recent public commits found.")
+        lines.append("No recent public activity found.")
         lines.append("")
         return "\n".join(lines)
 

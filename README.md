@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- [elie222/rakazo](https://github.com/elie222/rakazo) Opened Show the iOS work card on self-hosted servers without APNs [#10933](https://github.com/elie222/rakazo/pull/10933)
 - [elie222/rakazo](https://github.com/elie222/rakazo) Opened Keep Call ended on screen and play a soft sound when a voice call ends [#10931](https://github.com/elie222/rakazo/pull/10931)
 - [elie222/rakazo](https://github.com/elie222/rakazo) Merged Add Gemini 4 Live and Gemini 3.8 Live to Google call models [#10926](https://github.com/elie222/rakazo/pull/10926)
 - [elie222/rakazo](https://github.com/elie222/rakazo) Opened Add a Talk to Bot control for the Apple Watch Ultra Action Button [#10927](https://github.com/elie222/rakazo/pull/10927)
@@ -93,4 +94,3 @@
 - [jWeather](https://github.com/Charlemagne44/jWeather) main file cleanup [`9850edd`](https://github.com/Charlemagne44/jWeather/commit/9850eddfe0d82130f1421c24ab6d6655751e09fa)
 - [jWeather](https://github.com/Charlemagne44/jWeather) missed ignore [`f67971f`](https://github.com/Charlemagne44/jWeather/commit/f67971fe68c2eaff6507deef50ad341d58347a1c)
 - [jWeather](https://github.com/Charlemagne44/jWeather) Deserialization [`c654022`](https://github.com/Charlemagne44/jWeather/commit/c6540224302813b57c6c4616fb3dca775096c5d0)
-- [jWeather](https://github.com/Charlemagne44/jWeather) cleanup [`4304ce0`](https://github.com/Charlemagne44/jWeather/commit/4304ce0bcfcfc07810a7762bdcbcead855c7ba1b)

@@ -1,5 +1,12 @@
 # Recent Activity
 
+## 2026-12-27
+
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Released Quest Camera 1.4 [`v1.4`](https://github.com/Charlemagne44/quest_cam/releases/tag/v1.4)
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Fix firmware version hygiene for 1.4 [`d839684`](https://github.com/Charlemagne44/quest_cam/commit/d8396847fea4a26fea9b2ce53b28a332542ffc8b)
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Add QR connection screens to OLED [`2519aee`](https://github.com/Charlemagne44/quest_cam/commit/2519aeee4a3be97a5c17e5212dcb123bc4f114fc)
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Fix deep-sleep battery drain on OV3660 cameras [`13a3817`](https://github.com/Charlemagne44/quest_cam/commit/13a3817af3833085e4b8aed3d35f42d587a5efce)
+
 ## 2026-12-26
 
 - [elie222/rakazo](https://github.com/elie222/rakazo) Opened Show the iOS work card on self-hosted servers without APNs [#10933](https://github.com/elie222/rakazo/pull/10933)
@@ -90,7 +97,3 @@
 ## 2024-01-25
 
 - [jWeather](https://github.com/Charlemagne44/jWeather) removed unused dependency [`a96a8af`](https://github.com/Charlemagne44/jWeather/commit/a96a8af1d8613bde7642edbc71b1138901cd20a9)
-- [jWeather](https://github.com/Charlemagne44/jWeather) getters for units [`d47c2aa`](https://github.com/Charlemagne44/jWeather/commit/d47c2aa257151f2a396cbf63239d81d0f1599759)
-- [jWeather](https://github.com/Charlemagne44/jWeather) main file cleanup [`9850edd`](https://github.com/Charlemagne44/jWeather/commit/9850eddfe0d82130f1421c24ab6d6655751e09fa)
-- [jWeather](https://github.com/Charlemagne44/jWeather) missed ignore [`f67971f`](https://github.com/Charlemagne44/jWeather/commit/f67971fe68c2eaff6507deef50ad341d58347a1c)
-- [jWeather](https://github.com/Charlemagne44/jWeather) Deserialization [`c654022`](https://github.com/Charlemagne44/jWeather/commit/c6540224302813b57c6c4616fb3dca775096c5d0)

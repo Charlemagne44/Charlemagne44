@@ -1,5 +1,10 @@
 # Recent Activity
 
+## 2026-12-28
+
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Add boot-time NTP time-sync policy [`e892e8f`](https://github.com/Charlemagne44/quest_cam/commit/e892e8fc1bb81837262eb4d04262b8b47ad8b07a)
+- [quest_cam](https://github.com/Charlemagne44/quest_cam) Bump firmware version to 1.5 [`b0585d3`](https://github.com/Charlemagne44/quest_cam/commit/b0585d3069fd6ab94d0c0c4a1a8a3af758819ec1)
+
 ## 2026-12-27
 
 - [quest_cam](https://github.com/Charlemagne44/quest_cam) Released Quest Camera 1.4 [`v1.4`](https://github.com/Charlemagne44/quest_cam/releases/tag/v1.4)
@@ -89,11 +94,3 @@
 - [McManager](https://github.com/Charlemagne44/McManager) Initial commit [`02fafe0`](https://github.com/Charlemagne44/McManager/commit/02fafe0d4efd55656d77d2752c4aa28ed3d2e996)
 - [McManager](https://github.com/Charlemagne44/McManager) first commit [`f40b38a`](https://github.com/Charlemagne44/McManager/commit/f40b38a4b39b69bd1218d7ef0cbfdc29350c675b)
 - Created [McManager](https://github.com/Charlemagne44/McManager)
-
-## 2024-01-26
-
-- [jWeather](https://github.com/Charlemagne44/jWeather) Merged Serialized backend [#8](https://github.com/Charlemagne44/jWeather/pull/8)
-
-## 2024-01-25
-
-- [jWeather](https://github.com/Charlemagne44/jWeather) removed unused dependency [`a96a8af`](https://github.com/Charlemagne44/jWeather/commit/a96a8af1d8613bde7642edbc71b1138901cd20a9)
